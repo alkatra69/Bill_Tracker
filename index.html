@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mahinur Villa - বিল ম্যানেজমেন্ট</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --emerald: #065f46;
+        --emerald-light: #059669;
+        --emerald-pale: #d1fae5;
+        --gold: #b45309;
+        --gold-light: #f59e0b;
+        --gold-pale: #fef3c7;
+        --cream: #fefce8;
+        --ink: #1c1917;
+        --muted: #78716c;
+        --border: #e7e5e4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Hind Siliguri', sans-serif;
+        background: #f5f5f0;
+        color: var(--ink);
+        min-height: 100vh;
+      }
+
+      .villa-header {
+        background: linear-gradient(
+          135deg,
+          #064e3b 0%,
+          #065f46 40%,
+          #047857 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .villa-header::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      .villa-header::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 30px;
+        background: #f5f5f0;
+        clip-path: ellipse(55% 100% at 50% 100%);
+      }
+
+      .section-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.06),
+          0 4px 16px rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--border);
+      }
+
+      .room-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        transition: all 0.2s ease;
+        position: relative;
+      }
+
+      .room-card:hover {
+        box-shadow: 0 4px 20px rgba(6, 95, 70, 0.1);
+        border-color: #a7f3d0;
+      }
+
+      .room-number-badge {
+        background: linear-gradient(
+          135deg,
+          var(--emerald),
+          var(--emerald-light)
+        );
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+
+      .input-field {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 8px;
+        font-family: 'Hind Siliguri', sans-serif;
+        font-size: 14px;
+        color: var(--ink);
+        background: #fafaf9;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+        outline: none;
+      }
+
+      .input-field:focus {
+        border-color: var(--emerald-light);
+        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+        background: white;
+      }
+
+      .input-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 4px;
+        display: block;
+        letter-spacing: 0.02em;
+      }
+
+      .calc-pill {
+        background: var(--emerald-pale);
+        color: var(--emerald);
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .total-pill {
+        background: var(--gold-pale);
+        color: var(--gold);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #065f46, #059669);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-family: 'Hind Siliguri', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(6, 95, 70, 0.3);
+      }
+
+      .btn-danger {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-family: 'Hind Siliguri', sans-serif;
+        font-weight: 500;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-danger:hover {
+        background: #dc2626;
+        color: white;
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--emerald);
+        border: 1.5px solid #a7f3d0;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-family: 'Hind Siliguri', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn-secondary:hover {
+        background: var(--emerald-pale);
+      }
+
+      /* ========== PRINT RECEIPT STYLES ========== */
+      @media print {
+        body * {
+          visibility: hidden !important;
+        }
+        #print-area,
+        #print-area * {
+          visibility: visible !important;
+        }
+        #print-area {
+          position: fixed !important;
+          top: 0;
+          left: 0;
+          width: 210mm;
+          margin: 0;
+          padding: 0;
+        }
+        .no-print {
+          display: none !important;
+        }
+      }
+
+      #print-area {
+        display: none;
+      }
+
+      .receipt-page {
+        width: 210mm;
+        padding: 6mm;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(4, auto);
+        gap: 4mm;
+        background: white;
+      }
+
+      .receipt-slip {
+        border: 1px solid #ccc;
+        padding: 4mm;
+        font-family: 'Hind Siliguri', sans-serif;
+        font-size: 8pt;
+        page-break-inside: avoid;
+        position: relative;
+      }
+
+      .receipt-slip .r-header {
+        text-align: center;
+        border-bottom: 1.5px solid #065f46;
+        padding-bottom: 2mm;
+        margin-bottom: 2mm;
+      }
+
+      .receipt-slip .r-villa-name {
+        font-size: 13pt;
+        font-weight: 800;
+        color: #065f46;
+        letter-spacing: 0.5px;
+        line-height: 1.2;
+      }
+
+      .receipt-slip .r-contacts {
+        font-size: 7pt;
+        color: #555;
+        margin-top: 1mm;
+      }
+
+      .receipt-slip .r-month {
+        font-size: 8pt;
+        font-weight: 600;
+        color: #b45309;
+        margin-top: 1mm;
+      }
+
+      .receipt-slip .r-tenant {
+        display: flex;
+        justify-content: space-between;
+        background: #f0fdf4;
+        padding: 1.5mm 2mm;
+        border-radius: 2mm;
+        margin: 2mm 0;
+      }
+
+      .receipt-slip .r-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 1mm 0;
+        border-bottom: 0.5px solid #e5e7eb;
+        font-size: 7.5pt;
+      }
+
+      .receipt-slip .r-row:last-of-type {
+        border-bottom: none;
+      }
+
+      .receipt-slip .r-total {
+        background: #065f46;
+        color: white;
+        padding: 1.5mm 2mm;
+        border-radius: 2mm;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 9pt;
+        margin-top: 2mm;
+      }
+
+      .receipt-slip .r-footer {
+        margin-top: 3mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-size: 7pt;
+        color: #777;
+        border-top: 0.5px dashed #ccc;
+        padding-top: 2mm;
+      }
+
+      .receipt-slip .r-sig-line {
+        border-bottom: 0.5px solid #555;
+        width: 30mm;
+        margin-bottom: 1mm;
+      }
+
+      /* Preview cards */
+      .preview-receipt {
+        background: white;
+        border: 1px solid #d1fae5;
+        border-radius: 10px;
+        padding: 16px;
+        font-size: 13px;
+      }
+
+      .preview-receipt .pv-header {
+        text-align: center;
+        border-bottom: 2px solid #065f46;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+      }
+
+      .preview-receipt .pv-villa {
+        font-size: 17px;
+        font-weight: 800;
+        color: #065f46;
+      }
+
+      .preview-receipt .pv-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        border-bottom: 1px dashed #e5e7eb;
+        font-size: 13px;
+      }
+
+      .preview-receipt .pv-total {
+        background: #065f46;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        margin-top: 8px;
+        font-size: 14px;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--muted);
+      }
+
+      .empty-state .icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+        opacity: 0.4;
+      }
+
+      select.input-field {
+        cursor: pointer;
+      }
+
+      .global-settings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 640px) {
+        .room-inputs-grid {
+          grid-template-columns: 1fr 1fr !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div class="villa-header py-8 px-4 mb-8 relative z-10">
+      <div class="max-w-5xl mx-auto text-center pb-4">
+        <div class="inline-flex items-center gap-3 mb-2">
+          <span style="font-size: 28px">🏡</span>
+          <h1
+            style="
+              font-family: 'Tiro Bangla', serif;
+              font-size: 32px;
+              font-weight: 700;
+              color: white;
+              letter-spacing: 1px;
+              text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            "
+          >
+            Mahinur Villa
+          </h1>
+          <span style="font-size: 28px">🏡</span>
+        </div>
+        <p style="color: #a7f3d0; font-size: 14px; letter-spacing: 0.5px">
+          মাসিক ভাড়া ও বিদ্যুৎ বিল ম্যানেজমেন্ট সিস্টেম
+        </p>
+        <p style="color: #6ee7b7; font-size: 12px; margin-top: 4px">
+          📞 01759966838 &nbsp;|&nbsp; 01958400032
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 pb-12 no-print">
+      <!-- GLOBAL SETTINGS -->
+      <div class="section-card p-6 mb-6">
+        <div class="flex items-center gap-3 mb-5">
+          <div
+            style="
+              width: 4px;
+              height: 24px;
+              background: linear-gradient(180deg, #065f46, #059669);
+              border-radius: 2px;
+            "
+          ></div>
+          <h2 class="text-lg font-bold" style="color: #065f46">
+            ⚙️ গ্লোবাল সেটিংস
+          </h2>
+        </div>
+        <div class="global-settings-grid">
+          <div>
+            <label class="input-label">মাস (Month)</label>
+            <select
+              id="gs-month"
+              class="input-field"
+              onchange="saveAndRender()"
+            >
+              <option value="জানুয়ারি">জানুয়ারি</option>
+              <option value="ফেব্রুয়ারি" selected>ফেব্রুয়ারি</option>
+              <option value="মার্চ">মার্চ</option>
+              <option value="এপ্রিল">এপ্রিল</option>
+              <option value="মে">মে</option>
+              <option value="জুন">জুন</option>
+              <option value="জুলাই">জুলাই</option>
+              <option value="আগস্ট">আগস্ট</option>
+              <option value="সেপ্টেম্বর">সেপ্টেম্বর</option>
+              <option value="অক্টোবর">অক্টোবর</option>
+              <option value="নভেম্বর">নভেম্বর</option>
+              <option value="ডিসেম্বর">ডিসেম্বর</option>
+            </select>
+          </div>
+          <div>
+            <label class="input-label">বছর (Year)</label>
+            <input
+              type="number"
+              id="gs-year"
+              class="input-field"
+              value="2026"
+              min="2020"
+              max="2099"
+              onchange="saveAndRender()"
+            />
+          </div>
+          <div>
+            <label class="input-label">বিদ্যুৎ ইউনিট রেট (BDT/Unit)</label>
+            <input
+              type="number"
+              id="gs-rate"
+              class="input-field"
+              value="8.00"
+              step="0.5"
+              min="1"
+              onchange="saveAndRender()"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOMS SECTION -->
+      <div class="section-card p-6 mb-6">
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center gap-3">
+            <div
+              style="
+                width: 4px;
+                height: 24px;
+                background: linear-gradient(180deg, #065f46, #059669);
+                border-radius: 2px;
+              "
+            ></div>
+            <h2 class="text-lg font-bold" style="color: #065f46">
+              🏠 রুমের তথ্য
+            </h2>
+          </div>
+          <button class="btn-primary" onclick="addRoom()">
+            <svg
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            রুম যোগ করুন
+          </button>
+        </div>
+        <div id="rooms-container"></div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="flex flex-wrap gap-3 mb-8">
+        <button
+          class="btn-primary"
+          onclick="printReceipts()"
+          id="print-btn"
+          style="padding: 12px 24px; font-size: 15px"
+        >
+          🖨️ প্রিন্ট / PDF
+        </button>
+        <button class="btn-secondary" onclick="resetAll()">
+          🔄 রিসেট করুন
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <span style="font-size: 12px; color: #78716c"
+            >💾 ডেটা স্বয়ংক্রিয়ভাবে সেভ হচ্ছে</span
+          >
+          <div
+            id="save-dot"
+            style="
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+              background: #22c55e;
+            "
+          ></div>
+        </div>
+      </div>
+
+      <!-- PREVIEW SECTION -->
+      <div class="section-card p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <div
+            style="
+              width: 4px;
+              height: 24px;
+              background: linear-gradient(180deg, #b45309, #f59e0b);
+              border-radius: 2px;
+            "
+          ></div>
+          <h2 class="text-lg font-bold" style="color: #b45309">
+            📋 রসিদ প্রিভিউ
+          </h2>
+        </div>
+        <div id="preview-container">
+          <div class="empty-state">
+            <div class="icon">📄</div>
+            <p style="font-size: 15px; font-weight: 500">
+              কোনো রুম যোগ করা হয়নি
+            </p>
+            <p style="font-size: 13px; margin-top: 4px">
+              উপরে "রুম যোগ করুন" বোতামে ক্লিক করুন
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRINT AREA (hidden, shown only on print) -->
+    <div id="print-area"></div>
+
+    <script>
+      // ===== STATE =====
+      let rooms = [];
+      let settings = { month: 'ফেব্রুয়ারি', year: '2026', rate: '8.00' };
+
+      // ===== INIT =====
+      function init() {
+        const saved = localStorage.getItem('mahinurVilla_v2');
+        if (saved) {
+          const data = JSON.parse(saved);
+          rooms = data.rooms || [];
+          settings = data.settings || settings;
+        }
+        applySettings();
+        renderRooms();
+        renderPreviews();
+      }
+
+      function applySettings() {
+        document.getElementById('gs-month').value = settings.month;
+        document.getElementById('gs-year').value = settings.year;
+        document.getElementById('gs-rate').value = settings.rate;
+      }
+
+      // ===== SAVE =====
+      function saveData() {
+        settings.month = document.getElementById('gs-month').value;
+        settings.year = document.getElementById('gs-year').value;
+        settings.rate = document.getElementById('gs-rate').value;
+        localStorage.setItem(
+          'mahinurVilla_v2',
+          JSON.stringify({ rooms, settings })
+        );
+        const dot = document.getElementById('save-dot');
+        dot.style.background = '#f59e0b';
+        setTimeout(() => (dot.style.background = '#22c55e'), 400);
+      }
+
+      function saveAndRender() {
+        collectRoomData();
+        saveData();
+        renderPreviews();
+      }
+
+      // ===== ROOMS =====
+      function addRoom() {
+        rooms.push({
+          id: Date.now(),
+          name: '',
+          roomNo: '',
+          rent: '',
+          internet: '',
+          prevUnit: '',
+          currUnit: '',
+        });
+        saveData();
+        renderRooms();
+        renderPreviews();
+        // scroll to new room
+        setTimeout(() => {
+          const cards = document.querySelectorAll('.room-card');
+          if (cards.length)
+            cards[cards.length - 1].scrollIntoView({
+              behavior: 'smooth',
+              block: 'center',
+            });
+        }, 100);
+      }
+
+      function removeRoom(id) {
+        rooms = rooms.filter((r) => r.id !== id);
+        saveData();
+        renderRooms();
+        renderPreviews();
+      }
+
+      function collectRoomData() {
+        rooms.forEach((room) => {
+          const el = document.querySelector(`[data-room-id="${room.id}"]`);
+          if (!el) return;
+          room.name = el.querySelector('.r-name').value;
+          room.roomNo = el.querySelector('.r-roomno').value;
+          room.rent = el.querySelector('.r-rent').value;
+          room.internet = el.querySelector('.r-internet').value;
+          room.prevUnit = el.querySelector('.r-prev').value;
+          room.currUnit = el.querySelector('.r-curr').value;
+        });
+      }
+
+      function calcRoom(room) {
+        const rate = parseFloat(settings.rate) || 8;
+        const rent = parseFloat(room.rent) || 0;
+        const internet = parseFloat(room.internet) || 0;
+        const prev = parseFloat(room.prevUnit) || 0;
+        const curr = parseFloat(room.currUnit) || 0;
+        const usedUnits = Math.max(0, curr - prev);
+        const elecCost = usedUnits * rate;
+        const total = rent + internet + elecCost;
+        return { usedUnits, elecCost, total };
+      }
+
+      // ===== RENDER ROOM INPUTS =====
+      function renderRooms() {
+        const container = document.getElementById('rooms-container');
+        if (rooms.length === 0) {
+          container.innerHTML = `<div class="empty-state" style="padding:40px 20px;">
+      <div class="icon">🏠</div>
+      <p style="font-size:14px;color:#78716c;">এখনো কোনো রুম যোগ করা হয়নি</p>
+    </div>`;
+          return;
+        }
+        container.innerHTML = rooms
+          .map((room, idx) => {
+            const calc = calcRoom(room);
+            return `
+    <div class="room-card p-4 mb-4" data-room-id="${room.id}">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="room-number-badge">${idx + 1}</div>
+          <div>
+            <div style="font-weight:700;font-size:15px;color:#065f46">রুম ${room.roomNo || '?'}</div>
+            <div style="font-size:12px;color:#78716c;">${room.name || 'নাম দেওয়া হয়নি'}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="total-pill">মোট: ৳${calc.total.toFixed(2)}</span>
+          <button class="btn-danger" onclick="removeRoom(${room.id})">✕ মুছুন</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 room-inputs-grid">
+        <div>
+          <label class="input-label">নাম (Tenant Name)</label>
+          <input class="input-field r-name" type="text" value="${room.name}" placeholder="ভাড়াটির নাম" oninput="saveAndRender()">
+        </div>
+        <div>
+          <label class="input-label">রুম নং (Room No.)</label>
+          <input class="input-field r-roomno" type="text" value="${room.roomNo}" placeholder="যেমন: ৩০১" oninput="saveAndRender()">
+        </div>
+        <div>
+          <label class="input-label">ভাড়া (Base Rent ৳)</label>
+          <input class="input-field r-rent" type="number" value="${room.rent}" placeholder="0.00" oninput="saveAndRender()">
+        </div>
+        <div>
+          <label class="input-label">ইন্টারনেট বিল (৳)</label>
+          <input class="input-field r-internet" type="number" value="${room.internet}" placeholder="0.00" oninput="saveAndRender()">
+        </div>
+        <div>
+          <label class="input-label">পূর্ববর্তী ইউনিট</label>
+          <input class="input-field r-prev" type="number" value="${room.prevUnit}" placeholder="0" oninput="saveAndRender()">
+        </div>
+        <div>
+          <label class="input-label">বর্তমান ইউনিট</label>
+          <input class="input-field r-curr" type="number" value="${room.currUnit}" placeholder="0" oninput="saveAndRender()">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mt-3 pt-3" style="border-top:1px dashed #e5e7eb;">
+        <span class="calc-pill">⚡ ব্যবহৃত: ${calc.usedUnits} ইউনিট</span>
+        <span class="calc-pill">💡 বিদ্যুৎ: ৳${calc.elecCost.toFixed(2)}</span>
+        <span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;">
+          🏠 ভাড়া: ৳${(parseFloat(room.rent) || 0).toFixed(2)}
+        </span>
+        <span style="background:#ede9fe;color:#6d28d9;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;">
+          🌐 ইন্টারনেট: ৳${(parseFloat(room.internet) || 0).toFixed(2)}
+        </span>
+      </div>
+    </div>`;
+          })
+          .join('');
+      }
+
+      // ===== RENDER PREVIEWS =====
+      function renderPreviews() {
+        const container = document.getElementById('preview-container');
+        if (rooms.length === 0) {
+          container.innerHTML = `<div class="empty-state">
+      <div class="icon">📄</div>
+      <p style="font-size:15px;font-weight:500;">কোনো রুম যোগ করা হয়নি</p>
+      <p style="font-size:13px;margin-top:4px;">উপরে "রুম যোগ করুন" বোতামে ক্লিক করুন</p>
+    </div>`;
+          return;
+        }
+        const today = new Date().toLocaleDateString('bn-BD');
+        container.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;">
+    ${rooms
+      .map((room) => {
+        const c = calcRoom(room);
+        return `<div class="preview-receipt">
+        <div class="pv-header">
+          <div class="pv-villa">🏡 Mahinur Villa</div>
+          <div style="font-size:11px;color:#065f46;margin-top:2px;">📞 01759966838 | 01958400032</div>
+          <div style="font-size:12px;font-weight:700;color:#b45309;margin-top:4px;">${settings.month} - ${settings.year}</div>
+        </div>
+        <div style="background:#f0fdf4;border-radius:8px;padding:8px 10px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-weight:600;color:#065f46;">👤 ${room.name || '—'}</span>
+            <span style="font-weight:700;color:#065f46;">রুম: ${room.roomNo || '—'}</span>
+          </div>
+        </div>
+        <div class="pv-row"><span>🏠 ভাড়া</span><span style="font-weight:600;">৳ ${(parseFloat(room.rent) || 0).toFixed(2)}</span></div>
+        <div class="pv-row"><span>🌐 ইন্টারনেট বিল</span><span style="font-weight:600;">৳ ${(parseFloat(room.internet) || 0).toFixed(2)}</span></div>
+        <div class="pv-row"><span>📊 পূর্ববর্তী ইউনিট</span><span>${room.prevUnit || '0'}</span></div>
+        <div class="pv-row"><span>📊 বর্তমান ইউনিট</span><span>${room.currUnit || '0'}</span></div>
+        <div class="pv-row"><span>⚡ ব্যবহৃত ইউনিট</span><span style="color:#065f46;font-weight:600;">${c.usedUnits} ইউনিট</span></div>
+        <div class="pv-row"><span>💡 বিদ্যুৎ বিল (×৳${settings.rate})</span><span style="font-weight:600;">৳ ${c.elecCost.toFixed(2)}</span></div>
+        <div class="pv-total"><span>💰 সর্বমোট</span><span>৳ ${c.total.toFixed(2)}</span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:#78716c;border-top:1px dashed #e5e7eb;padding-top:8px;">
+          <div><div style="border-bottom:1px solid #999;width:80px;margin-bottom:2px;"></div>কর্তৃপক্ষের স্বাক্ষর</div>
+          <div style="text-align:right;">তারিখ: ${today}</div>
+        </div>
+      </div>`;
+      })
+      .join('')}
+  </div>`;
+      }
+
+      // ===== PRINT =====
+      function printReceipts() {
+        collectRoomData();
+        saveData();
+        const today = new Date().toLocaleDateString('bn-BD');
+        const slips = rooms.map((room) => {
+          const c = calcRoom(room);
+          return `
+    <div class="slip">
+      <div class="s-head">
+        <div class="s-title">Mahinur Villa</div>
+        <div class="s-contacts">01759966838 | 01958400032</div>
+        <div class="s-month">${settings.month} - ${settings.year} | মাসিক বিল রসিদ</div>
+      </div>
+      <div class="s-tenant">
+        <span>${room.name || '—'}</span>
+        <span>রুম: ${room.roomNo || '—'}</span>
+      </div>
+      <div class="s-row"><span>ভাড়া</span><span>৳${(parseFloat(room.rent) || 0).toFixed(0)}</span></div>
+      <div class="s-row"><span>ইন্টারনেট বিল</span><span>৳${(parseFloat(room.internet) || 0).toFixed(0)}</span></div>
+      <div class="s-row"><span>পূর্ববর্তী ইউনিট</span><span>${room.prevUnit || '0'}</span></div>
+      <div class="s-row"><span>বর্তমান ইউনিট</span><span>${room.currUnit || '0'}</span></div>
+      <div class="s-row"><span>ব্যবহৃত ইউনিট</span><span>${c.usedUnits} unit</span></div>
+      <div class="s-row"><span>বিদ্যুৎ বিল (${settings.rate} x ${c.usedUnits})</span><span>৳${c.elecCost.toFixed(0)}</span></div>
+      <div class="s-total"><span>সর্বমোট</span><span>৳${c.total.toFixed(0)}</span></div>
+      <div class="s-foot">
+        <div><div class="s-line"></div>কর্তৃপক্ষের স্বাক্ষর</div>
+        <div>তারিখ: ${today}</div>
+      </div>
+    </div>`;
+        });
+
+        // Group into pages of 10
+        let pages = '';
+        for (let i = 0; i < slips.length; i += 10) {
+          pages += `<div class="page">${slips.slice(i, i + 10).join('')}</div>`;
+        }
+
+        const printArea = document.getElementById('print-area');
+        printArea.style.display = 'block';
+        printArea.innerHTML = `
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap');
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { font-family: 'Hind Siliguri', sans-serif; background: white; }
+
+      @page {
+        size: A4 portrait;
+        margin: 5mm 5mm 5mm 5mm;
+      }
+
+      .page {
+        width: 200mm;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: auto;
+        gap: 3mm;
+        page-break-after: always;
+        align-items: start;
+      }
+
+      .slip {
+        border: 1px solid #888;
+        padding: 2.5mm 3mm 2mm 3mm;
+        font-family: 'Hind Siliguri', sans-serif;
+        font-size: 6.5pt;
+        display: flex;
+        flex-direction: column;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .s-head {
+        text-align: center;
+        border-bottom: 1px solid #065f46;
+        padding-bottom: 1mm;
+        margin-bottom: 1mm;
+        line-height: 1.3;
+      }
+      .s-title {
+        font-size: 9pt;
+        font-weight: 800;
+        color: #065f46;
+        letter-spacing: 0.3px;
+      }
+      .s-contacts {
+        font-size: 5.5pt;
+        color: #444;
+        margin-top: 0.3mm;
+      }
+      .s-month {
+        font-size: 6pt;
+        font-weight: 700;
+        color: #b45309;
+        margin-top: 0.3mm;
+      }
+
+      .s-tenant {
+        display: flex;
+        justify-content: space-between;
+        background: #f0fdf4;
+        padding: 1mm 1.5mm;
+        font-size: 6.5pt;
+        font-weight: 700;
+        color: #065f46;
+        margin-bottom: 1mm;
+      }
+
+      .s-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5mm 0;
+        border-bottom: 0.3px solid #ddd;
+        font-size: 6pt;
+        line-height: 1.3;
+      }
+      .s-row span:last-child {
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .s-total {
+        display: flex;
+        justify-content: space-between;
+        background: #065f46;
+        color: white;
+        padding: 0.5mm 1.5mm;
+        font-weight: 800;
+        font-size: 7.5pt;
+        margin-top: 0.4mm;
+      }
+
+      .s-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-size: 5.5pt;
+        color: #555;
+        border-top: 0.3px dashed #bbb;
+        padding-top: 1.5mm;
+        margin-top: 5mm;
+      }
+      .s-line {
+        border-bottom: 0.5px solid #555;
+        width: 22mm;
+        margin-bottom: 0.2mm;
+      }
+
+      @media print {
+        body * { visibility: hidden; }
+        #print-area, #print-area * { visibility: visible; }
+        #print-area { position: fixed; top: 0; left: 0; }
+      }
+    </style>
+    ${pages}
+  `;
+
+        setTimeout(() => {
+          window.print();
+          setTimeout(() => {
+            printArea.style.display = 'none';
+            printArea.innerHTML = '';
+          }, 1500);
+        }, 400);
+      }
+
+      // ===== RESET =====
+      function resetAll() {
+        if (!confirm('সব ডেটা মুছে ফেলবেন? এটি পূর্বাবস্থায় ফেরানো যাবে না।'))
+          return;
+        rooms = [];
+        settings = { month: 'ফেব্রুয়ারি', year: '2026', rate: '8.00' };
+        localStorage.removeItem('mahinurVilla_v2');
+        applySettings();
+        renderRooms();
+        renderPreviews();
+      }
+
+      // ===== START =====
+      init();
+    </script>
+  </body>
+</html>
