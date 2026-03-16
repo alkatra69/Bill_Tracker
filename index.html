@@ -731,8 +731,18 @@
           <input class="input-field r-name" type="text" value="${room.name}" placeholder="ভাড়াটির নাম" oninput="saveAndRender()">
         </div>
         <div>
-          <label class="input-label">রুম নং (Room No.)</label>
-          <input class="input-field r-roomno" type="text" value="${room.roomNo}" placeholder="যেমন: ৩০১" oninput="saveAndRender()">
+          <label for="r-roomno" class="input-label">রুম নং (Room No.)</label>
+          <select class="input-field r-roomno" onchange="saveAndRender()">
+            <option value="">রুম নির্বাচন করুন</option>
+            <option value="1" ${room.roomNo === '1' ? 'selected' : ''}>1</option>
+            <option value="2" ${room.roomNo === '2' ? 'selected' : ''}>2</option>
+            <option value="3" ${room.roomNo === '3' ? 'selected' : ''}>3</option>
+            <option value="4" ${room.roomNo === '4' ? 'selected' : ''}>4</option>
+            <option value="5" ${room.roomNo === '5' ? 'selected' : ''}>5</option>
+            <option value="6" ${room.roomNo === '6' ? 'selected' : ''}>6</option>
+            <option value="7" ${room.roomNo === '7' ? 'selected' : ''}>7</option>
+            <option value="8" ${room.roomNo === '8' ? 'selected' : ''}>8</option>
+            </select>
         </div>
         <div>
           <label class="input-label">ভাড়া (Base Rent ৳)</label>
